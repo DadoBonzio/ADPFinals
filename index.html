@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Society Entrance Exam (Joke)</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2b2f6b" />
+</head>
+
+<body>
+    <template id="app-template">
+        <div class="container">
+            <div class="card">
+                <div class="header">
+                    <div class="logo">JS</div>
+                    <div>
+                        <h1>Esame di ammissione all'Albo Dei Pieroattori (ADP)</h1>
+                        <div style="margin-top:6px;display:flex;gap:8px;align-items:center">
+                            <label class="small" for="name">Nome da Pieroattore:</label>
+                            <input id="name" v-model="name" @input="saveAll" placeholder="Inserisci il tuo nome"
+                                style="padding:6px 8px;border-radius:6px;border:1px solid #e6e7f2" />
+                        </div>
+                        <div class="meta small">Candidato: {{ name || '—' }} • In association with: Paperotto Inc.</div>
+                    </div>
+                </div>
+                <div v-if="!finished">
+                    <div class="question">
+                        <div class="small">Question {{ current+1 }} of {{ questions.length }}</div>
+                        <div style="margin-top:8px;font-weight:600">{{ questions[current].q }}</div>
+                        <img v-if="questions[current].img" :src="questions[current].img" :alt="questions[current].imgAlt || ''" style="max-width:100%;margin-top:12px;border-radius:8px;border:1px solid #e6e7f2" />
+                        <div class="choices">
+                            <button v-for="(c,idx) in questions[current].choices" :key="idx" class="choice"
+                                :class="{'selected': answers[questions[current].id]===idx}"
+                                @click="choose(idx)"
+                                :style="{
+                                  color: (typeof c === 'string' ? '' : (c.color || '')),
+                                  backgroundColor: (typeof c === 'string' ? '' : (c.bg || '')),
+                                  borderColor: (typeof c === 'string' ? '' : (c.color || ''))
+                                }">
+                                <div style="display:flex;justify-content:space-between;align-items:center">
+                                    <span>{{ String.fromCharCode(65+idx) }}. {{ typeof c === 'string' ? c : c.text }}</span>
+                                    <small class="small">{{ answers[questions[current].id]===idx? 'Selected':'' }}</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <button class="btn ghost" @click="prev">Previous</button>
+                            <button class="btn" @click="next">Next</button>
+                            <button class="btn ghost" @click="start">Start</button>
+                        </div>
+                        <div style="width:40%">
+                            <div class="small center">Progress</div>
+                            <div class="progress" title="Progress">
+                                <i :style="{width: progress + '%'}"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div v-else class="center">
+                    <h2>All done 🎉</h2>
+                    <p class="small">Score: <strong>{{ score }}</strong> / {{ questions.length }}</p>
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+                        <button class="btn" @click="reset">Reset</button>
+                    </div>
+                </div>
+
+            </div>
+    </template>
+    <div id="app">
+    </div>
+
+    <!-- Vue (CDN) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script type="module" src="index.js"></script>
+</body>
+
+</html>
